@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Blood & Organ Donation System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* --- General Reset & Fonts --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+              --white-text: #ffffff;
+
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+        }
+            a {
+            text-decoration: none;
+            color: var(--white-text);
+        }
+
+        /* Header/Top Navigation Bar */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--red-main);
+            color: var(--white-text);
+            padding: 10px 5%;
+              background-color: #a30e18;
+            
+        }
+
+        .logo-text {
+            display: flex;
+            align-items: center;
+            font-size: 1.4em;
+            font-weight: bold;
+        }
+
+        .nav-links ul {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            padding: 0 15px;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-section input[type="search"] {
+            padding: 5px;
+            border: none;
+            border-radius: 3px;
+            margin-right: 10px;
+        }
+
+        .user-icon {
+            font-size: 1.5em; /* Using a simple icon representation */
+        }
+
+        /* --- Main Content/Login Section --- */
+        .main-content {
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .login-container {
+            max-width: 800px;
+            margin: 30px auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            flex-wrap: wrap; /* Allows wrapping on smaller screens */
+        }
+
+        .login-form-area {
+            flex: 1 1 350px; /* Base size and allows shrinking/growing */
+            max-width: 400px;
+            padding: 20px;
+        }
+
+        .login-image-area {
+            flex: 1 1 300px;
+            max-width: 350px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .login-form h2 {
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-size: 16px;
+        }
+
+        .forgot-password {
+            display: block;
+            text-align: left;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #a30e18;
+            font-weight: 500;
+        }
+
+        .btn-login {
+            background-color: #a30e18;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 700;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        .btn-login:hover {
+            background-color: #8c0c15;
+        }
+
+        .create-donor-section {
+            margin-top: 30px;
+            padding-top: 20px;
+        }
+
+        .create-donor-section p {
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+
+        .btn-create-donor {
+            background-color: #27ae60; /* Green button */
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 700;
+            width: 70%; /* Adjust width to match image */
+            max-width: 300px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-create-donor:hover {
+            background-color: #229954;
+        }
+
+        /* Image/Visual Placeholder */
+        .image-placeholder {
+            max-width: 100%;
+            height: auto;
+            margin-top: 20px;
+        }
+
+        .image-placeholder h3 {
+            color: #a30e18;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .heart-image {
+            width: 250px;
+            height: 250px;
+            background-color: #fcebeb; /* Light background for contrast */
+            /* This section simulates the appearance of the heart image */
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%23a30e18" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            margin: 0 auto;
+            border-radius: 10px; /* Optional: adds a slight lift */
+        }
+        
+        /* A more complex, non-SVG heart simulation to match the image style */
+        .simulated-heart {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            margin: 0 auto;
+            background-image: url('https://via.placeholder.com/250x250/990000/FFFFFF?text=Heart+Image'); /* Placeholder for the actual complex image */
+            background-size: cover;
+            border-radius: 5px;
+        }
+
+
+        /* --- Footer Styles --- */
+        .footer-bottom {
+            background-color: #a30e18;
+            color: white;
+            padding: 40px 20px 10px;
+        }
+
+        .footer-links-container {
+            max-width: 1200px;
+            margin: 0 auto 30px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap; /* Allows sections to stack on smaller screens */
+            gap: 20px;
+        }
+
+        .footer-section {
+            flex: 1 1 200px; /* Base size and allows shrinking/growing */
+            padding-right: 20px;
+        }
+
+        .footer-section h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #8c0c15; /* Subtle separation */
+            padding-bottom: 5px;
+        }
+
+        .footer-section a {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 8px;
+            opacity: 0.9;
+        }
+
+        .footer-section a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        .contact-info p {
+            font-size: 14px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .contact-info i {
+            margin-right: 10px;
+            font-size: 16px;
+            padding-top: 2px;
+        }
+
+        .copyright-bar {
+            border-top: 1px solid #8c0c15;
+            padding-top: 10px;
+            text-align: center;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .social-icons a {
+            margin-left: 15px;
+            font-size: 18px;
+        }
+
+        /* --- Responsive Adjustments --- */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                margin-left: 0;
+                margin-top: 10px;
+                flex-wrap: wrap;
+            }
+
+            .nav-links a {
+                padding: 5px 10px;
+            }
+            
+            .search-profile {
+                width: 100%;
+                margin-top: 10px;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+
+            .profile-icon {
+                display: none; /* Hide profile icon on small screens for simplicity */
+            }
+
+            .login-container {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            .login-form-area, .login-image-area {
+                width: 100%;
+                max-width: none;
+                padding: 10px;
+            }
+
+            .footer-links-container {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .copyright-bar {
+                flex-direction: column;
+            }
+            
+            .social-icons {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+   
+   <header class="top-nav">
+        <div class="logo-text">
+            <span>  <span><img src="blood .jpg" alt="Blood" height="100px" width="100px"></span></span>
+        </div>
+        <nav class="nav-links">
+            <ul>
+                 <li><a href="pg5.html">Home</a></li>
+                <li><a href="pg9.html">About Us</a></li>
+                <li><a href="pg2.html">Looking For Blood</a></li>
+                <li><a href="pg8.html">Organ Donation</a></li>
+                <li><a href="pg4.html">Contact Us</a></li>
+            </ul>
+        </nav>
+        <div class="user-section">
+            <input type="search" placeholder="Search">
+            <a href="pg3.html" class="user-icon">👤</a>
+        </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <h1>Login</h1>
+
+        <div class="login-container">
+            <div class="login-form-area">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="text" id="email">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password">
+                </div>
+
+                <a href="#" class="forgot-password">Forgot Your Password?</a>
+
+                <button class="btn-login">Login</button>
+
+                <div class="create-donor-section">
+                    <p>If You Do Not Have A Login Please Create A Donor Profile, Using The Button Below.</p>
+                   <a href="pg10.html"><button class="btn-create-donor">Create A Donor Profile</button></a>
+                </div>
+            </div>
+
+            <div class="login-image-area">
+                <div class="image-placeholder">
+                    <h3>YOUR BLOOD SAVES LIVES</h3>
+                    <div class="simulated-heart"><img src="heart.jpeg" alt="heart" height="300px" width="300px"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer-bottom">
+        <div class="footer-links-container">
+            <div class="footer-section quick-links">
+                <h4>Quick Links</h4>
+                <a href="#">Home</a>
+                <a href="#">About</a>
+                <a href="#">Looking for Blood</a>
+                <a href="#">Blood Availability</a>
+                <a href="#">Blood Bank Directory</a>
+            </div>
+
+            <div class="footer-section services">
+                <h4>Services</h4>
+                <a href="#">Want to Donate Blood</a>
+                <a href="#">Blood Donation Camps</a>
+                <a href="#">Donor Login</a>
+                <a href="#">About Blood Donation</a>
+                <a href="#">Register VBD Camp</a>
+            </div>
+
+            <div class="footer-section other-links">
+                <h4>Other Links</h4>
+                <a href="#">Blood Bank Login</a>
+                <a href="#">Add your Blood Bank</a>
+            </div>
+
+            <div class="footer-section contact-info">
+                <h4>Contact Info</h4>
+                <p>
+                    <i class="fas fa-map-marker-alt"></i>
+                    B-2-686/DR/9, Banjara Hills, Hyderabad, Telangana 500034
+                </p>
+                <p>
+                    <i class="fas fa-phone"></i>
+                    +91-869<br> -011-0011
+                </p>
+                <p>
+                    <i class="fas fa-envelope"></i>
+                    bookingorgans@gmail.com
+                </p>
+            </div>
+        </div>
+
+        <div class="copyright-bar">
+            <p>&copy; 2008-2025 Organs booking service. All Rights Reserved</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

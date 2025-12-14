@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Login - Organs Booking Service</title>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* General Reset and Body Styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5; /* Light grey background for the page */
+            color: #333;
+        }
+ a {
+            text-decoration: none;
+            color: white;
+            
+        }
+
+        /* Header/Top Navigation Bar */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--red-main);
+            color: var(--white-text);
+            padding: 10px 5%;
+            background-color: #a5281b;
+
+        }
+
+        .logo-text {
+            display: flex;
+            align-items: center;
+            font-size: 1.4em;
+            font-weight: bold;
+        }
+
+        .nav-links ul {
+            list-style: none;
+            display: flex;
+            
+        }
+
+        .nav-links li {
+            padding: 0 15px;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-section input[type="search"] {
+            padding: 5px;
+            border: none;
+            border-radius: 3px;
+            margin-right: 10px;
+        }
+
+        .user-icon {
+            font-size: 1.5em; /* Using a simple icon representation */
+        }
+        
+    
+        /* Main Content Area */
+        .main-content {
+            padding: 50px 10%;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Login Card Styling */
+        .login-card {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 700px;
+            padding: 25px;
+        }
+
+        .card-header {
+            font-size: 18px;
+            font-weight: bold;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 25px;
+        }
+
+        .login-body {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+        }
+
+        /* Donor Login Section */
+        .donor-login {
+            flex: 1;
+            padding-right: 25px;
+            border-right: 1px solid #eee;
+        }
+
+        .mobile-input-group {
+            background-color: #f9f9f9;
+            padding: 25px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            width: fit-content;
+        }
+
+        .mobile-input-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .mobile-input-controls {
+            display: flex;
+            align-items: center;
+        }
+
+        .mobile-input-controls input[type="text"] {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            margin-right: 10px;
+            width: 150px;
+        }
+
+        .btn-otp {
+            background-color: #c0392b; /* Red/Maroon */
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+        .btn-otp:hover {
+            background-color: #a5281b;
+        }
+
+        /* Register Now Section */
+        .register-now {
+            flex: 1;
+            padding-left: 30px;
+        }
+
+        .register-now h3 {
+            margin-top: 0;
+            font-size: 18px;
+            color: #333;
+        }
+
+        .register-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+
+        .register-list li {
+            margin-bottom: 10px;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .register-list li::before {
+            content: '✓'; /* Checkmark symbol */
+            color: #27ae60; /* Green checkmark */
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .btn-register {
+            background-color: #c0392b; /* Red/Maroon */
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            display: block;
+            width: fit-content;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+
+        .btn-register:hover {
+            background-color: #a5281b;
+        }
+
+        /* Footer Section */
+        .footer {
+        
+              background-color: #a5281b;/* Red/Maroon */
+            color: white;
+            padding: 30px 10%;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-column {
+            width: 20%;
+            min-width: 150px;
+            margin-bottom: 20px;
+        }
+
+        .footer-column h4 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            padding-bottom: 5px;
+        }
+
+        .footer-column a, .footer-column p {
+            display: block;
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .footer-column a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-info p {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        /* Placeholder for simple icons */
+        .contact-info .icon::before {
+            content: '•';
+            margin-right: 5px;
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            padding-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+        }
+
+        .social-icons a {
+            color: white;
+            margin-left: 15px;
+            font-size: 18px;
+            text-decoration: none;
+        }
+
+        /* Media Query for smaller screens (Basic Responsiveness) */
+        @media (max-width: 768px) {
+            .header, .main-content, .footer {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+            .nav-links {
+                display: none; /* Hide nav links on small screens */
+            }
+            .search-box {
+                margin-left: auto;
+            }
+            .login-body {
+                flex-direction: column;
+            }
+            .donor-login {
+                border-right: none;
+                padding-right: 0;
+                padding-bottom: 20px;
+                border-bottom: 1px solid #eee;
+                margin-bottom: 20px;
+            }
+            .register-now {
+                padding-left: 0;
+            }
+            .footer-content {
+                flex-direction: column;
+            }
+            .footer-column {
+                width: 100%;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+            .social-icons {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+     <header class="top-nav">
+        <div class="logo-text">
+            <span>  <span><img src="blood .jpg" alt="Blood" height="100px" width="100px"></span></span>
+        </div>
+        <nav class="nav-links">
+            <ul>
+                 <li><a href="pg5.html">Home</a></li>
+                <li><a href="pg9.html">About Us</a></li>
+                <li><a href="pg2.html">Looking For Blood</a></li>
+                <li><a href="pg8.html">Organ Donation</a></li>
+                <li><a href="pg4.html">Contact Us</a></li>
+            </ul>
+        </nav>
+        <div class="user-section">
+            <input type="search" placeholder="Search">
+            <a href="pg3.html" class="user-icon">👤</a>
+        </div>
+        </div>
+    </header>
+    <div class="main-content">
+        <div class="login-card">
+            <div class="card-header">Donor Login</div>
+            <div class="login-body">
+                <div class="donor-login">
+                    <div class="mobile-input-group">
+                        <label for="mobile">Enter Mobile No. :</label>
+                        <div class="mobile-input-controls">
+                            <input type="text" id="mobile" placeholder="Enter Mobile No">
+                            <button class="btn-otp">Generate OTP</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="register-now">
+                    <h3>Register Now</h3>
+                    <ul class="register-list">
+                        <li>View/Add Your Donations</li>
+                        <li>Update Your Profile</li>
+                        <li>Manage Your Account</li>
+                    </ul>
+                    <a href="main.html" class="btn-register">Register Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column quick-links">
+                <h4>Quick Links</h4>
+                <a href="#">Home</a>
+                <a href="#">About</a>
+                <a href="#">Looking for Blood</a>
+                <a href="#">Blood Availability</a>
+                <a href="#">Blood Bank Directory</a>
+            </div>
+            <div class="footer-column services">
+                <h4>Services</h4>
+                <a href="#">Want to Donate Blood</a>
+                <a href="#">Blood Donation Camps</a>
+                <a href="#">Donor Login</a>
+                <a href="#">About Blood Donation</a>
+                <a href="#">Register VBD Camp</a>
+            </div>
+            <div class="footer-column other-links">
+                <h4>Other Links</h4>
+                <a href="#">Blood Bank Login</a>
+                <a href="#">Add your Blood Bank</a>
+            </div>
+            <div class="footer-column contact-info">
+                <h4>Contact Info</h4>
+                <p><span class="icon">📍</span>8-2-686/DR/9, Banjara Hills, Hyderabad, Telangana 500034</p>
+                <p><span class="icon">📞</span>+91-869 -011-0011</p>
+                <p><span class="icon">📧</span>bookingorgans@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2008-2025 Organs booking service. All Rights Reserved</p>
+            <div class="social-icons">
+                 <a href="" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        </div>
+    </footer>
+
+</body>
+</html>

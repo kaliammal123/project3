@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Profile - Organ Donation App</title>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* General Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+      a {
+            text-decoration: none;
+            color: var(--white-text);
+        }
+
+        /* Header/Top Navigation Bar */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+               background-color: #a00;
+            color: white;
+            padding: 10px 5%;
+        }
+
+        .logo-text {
+            display: flex;
+            align-items: center;
+            font-size: 1.4em;
+            font-weight: bold;
+        }
+
+        .nav-links ul {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            padding: 0 15px;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-section input[type="search"] {
+            padding: 5px;
+            border: none;
+            border-radius: 3px;
+            margin-right: 10px;
+        }
+
+        .user-icon {
+            font-size: 1.5em; /* Using a simple icon representation */
+        }
+          /* --- Donor Profile Main Content --- */
+        .main-content {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .donor-heading {
+            font-size: 28px;
+            font-weight: normal;
+            margin-bottom: 20px;
+            color: #a00; /* Red title */
+        }
+
+        .profile-form h2 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .profile-form p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group input[type="email"],
+        .form-group input[type="password"],
+        .form-group input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+            margin-top: 5px;
+        }
+
+        .btn-send-code {
+            background-color: #a00; /* Red button */
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            display: block;
+            width: 200px; /* Adjust width as seen in image */
+            margin-bottom: 15px;
+        }
+
+        .btn-create-profile {
+            background-color: #a00; /* Red button */
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .btn-send-code:hover, .btn-create-profile:hover {
+            background-color: #800;
+        }
+
+        /* --- Footer Section --- */
+        .footer {
+            background-color: #a00; /* Deep red background for footer */
+            color: white;
+            padding: 40px 20px 20px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .footer-col {
+            flex-basis: 22%; /* Adjust as needed */
+            min-width: 180px;
+            margin-bottom: 20px;
+        }
+
+        .footer-col h4 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            position: relative;
+            padding-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .footer-col ul li a {
+            opacity: 0.8;
+        }
+
+        .footer-col ul li a:hover {
+            opacity: 1;
+        }
+
+        .contact-info p {
+            margin-bottom: 8px;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: 20px;
+            font-size: 12px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+ <header class="top-nav">
+        <div class="logo-text">
+            <span>  <span><img src="blood .jpg" alt="Blood" height="100px" width="100px"></span></span>
+        </div>
+        <nav class="nav-links">
+            <ul>
+                 <li><a href="pg5.html">Home</a></li>
+                <li><a href="pg9.html">About Us</a></li>
+                <li><a href="pg2.html">Looking For Blood</a></li>
+                <li><a href="pg8.html">Organ Donation</a></li>
+                <li><a href="pg4.html">Contact Us</a></li>
+            </ul>
+        </nav>
+        <div class="user-section">
+            <input type="search" placeholder="Search">
+            
+        </div>
+    </header>
+
+    <div class="main-content">
+        <h1 class="donor-heading">Donor Profile</h1>
+        <div class="profile-form">
+            <h2>Please Enter Your Details</h2>
+            <p>The Email And Password Used To Create A Donor Profile For This App Will Also Automatically Become Your Website Appointment Login</p>
+
+            <form action="#" method="post">
+                <div class="form-group">
+                    <input type="email" id="email" name="email" placeholder="Email" required>
+                </div>
+
+                <button type="button" class="btn-send-code">Send Verification Code</button>
+
+                <div class="form-group">
+                    <input type="password" id="new-password" name="new-password" placeholder="New Password" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm New Password" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" id="first-name" name="first-name" placeholder="First Name" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" id="last-name" name="last-name" placeholder="Last Name" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" id="dob" name="dob" placeholder="Date Of Birth (Dd/Mm/Yyyy)" required>
+                </div>
+
+                <button type="submit" class="btn-create-profile">Create Profile</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Looking for Blood</a></li>
+                    <li><a href="#">Blood Availability</a></li>
+                    <li><a href="#">Blood Bank Directory</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Want to Donate Blood</a></li>
+                    <li><a href="#">Blood Donation Camps</a></li>
+                    <li><a href="#">Donor Login</a></li>
+                    <li><a href="#">About Blood Donation</a></li>
+                    <li><a href="#">Register VBD Camp</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Other Links</h4>
+                <ul>
+                    <li><a href="#">Blood Bank Login</a></li>
+                    <li><a href="#">Add your Blood Bank</a></li>
+                </ul>
+            </div>
+            <div class="footer-col contact-info">
+                <h4>Contact Info</h4>
+               <p><span class="contact-icon">📍</span> 8-2-686/DR/9, Banjara Hills, Hyderabad, Telangana 500034</p>
+                <p><span class="contact-icon">📞</span> +91-869 -011-0011</p>
+                <p><span class="contact-icon">📧</span> bookingorgans@gmail.com</p>
+            
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2008–2025 Organs booking service. All Rights Reserved
+              <div class="social-icons">
+                <a href="" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            </div>
+          
+        </div>
+    </footer>
+
+</body>
+</html>

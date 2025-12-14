@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Blood Donation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* HEADER */
+header{
+    background:#b30000;
+    color:#fff;
+    padding:15px 40px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+  a {
+            text-decoration: none;
+            color: var(--white-text);
+        }
+
+        /* Header/Top Navigation Bar */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+             background:#b30000;
+
+            color: white;
+            padding: 10px 5%;
+        }
+
+        .logo-text {
+            display: flex;
+            align-items: center;
+            font-size: 1.4em;
+            font-weight: bold;
+        }
+
+        .nav-links ul {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            padding: 0 15px;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-section input[type="search"] {
+            padding: 5px;
+            border: none;
+            border-radius: 3px;
+            margin-right: 10px;
+        }
+
+        .user-icon {
+            font-size: 1.5em; /* Using a simple icon representation */
+        }
+        
+      
+/* COMMON SECTION STYLE */
+.section{
+    padding:40px;
+    color:#fff;
+}
+
+.section h2{
+    margin-bottom:20px;
+    border-bottom:2px solid rgba(255,255,255,0.3);
+    padding-bottom:10px;
+}
+
+/* WHY DONATE */
+.why-donate{
+    background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+                url("https://images.unsplash.com/photo-1582719478250-c89cae4dc85b"); 
+    background-size:cover;
+    background-position:center;
+}
+
+.content-box{
+    background:rgba(0,0,0,0.55);
+    padding:25px;
+    border-radius:5px;
+}
+
+.content-box p{
+    margin-bottom:10px;
+    font-size:14px;
+    line-height:1.6;
+}
+
+/* BUTTONS */
+.buttons{
+    margin-top:20px;
+}
+
+.btn{
+    display:inline-block;
+    background:#cc0000;
+    color:#fff;
+    padding:10px 18px;
+    text-decoration:none;
+    border-radius:4px;
+    margin-right:10px;
+    font-size:14px;
+}
+
+.btn:hover{
+    background:#990000;
+}
+
+/* BENEFITS */
+.benefits{
+    background:linear-gradient(rgba(0,60,0,0.7),rgba(0,60,0,0.7)),
+               url("https://images.unsplash.com/photo-1579154203451-0f6f88f7b8c6");
+    background-size:cover;
+    background-position:center;
+}
+
+/* BEFORE DONATE */
+.before-donate{
+    background:linear-gradient(rgba(60,0,0,0.8),rgba(60,0,0,0.8)),
+                url("https://images.unsplash.com/photo-1615461066841-6116e61058f4"); 
+    background-size:cover;
+    background-position:center;
+}
+
+/* FOOTER */
+footer{
+    background:#b30000;
+    color:#fff;
+    padding:30px 40px;
+}
+
+.footer-container{
+    display:grid;
+    grid-template-columns: repeat(4,1fr);
+    gap:30px;
+}
+
+footer h3{
+    font-size:16px;
+    margin-bottom:10px;
+}
+
+footer a{
+    display:block;
+    color:#fff;
+    text-decoration:none;
+    font-size:13px;
+    margin-bottom:6px;
+}
+
+footer a:hover{
+    text-decoration:underline;
+}
+
+.footer-bottom{
+    text-align:center;
+    margin-top:20px;
+    font-size:12px;
+    border-top:1px solid rgba(255,255,255,0.3);
+    padding-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+ <header class="top-nav">
+        <div class="logo-text">
+            <span>  <span><img src="blood .jpg" alt="Blood" height="100px" width="100px"></span></span>
+        </div>
+        <nav class="nav-links">
+            <ul>
+                <li><a href="pg5.html">Home</a></li>
+                <li><a href="pg9.html">About Us</a></li>
+                <li><a href="pg2.html">Looking For Blood</a></li>
+                <li><a href="pg8.html">Organ Donation</a></li>
+                <li><a href="pg4.html">Contact Us</a></li>
+            </ul>
+        </nav>
+        <div class="user-section">
+            <input type="search" placeholder="Search">
+            <a href="pg3.html" class="user-icon">👤</a>
+        </div>
+    </header>
+
+<!-- WHY DONATE -->
+<section class="section why-donate">
+    <h2>Why Donate Blood</h2>
+
+    <div class="content-box">
+        <p># The most precious gift that one can give to another person is the gift of life i.e. blood. It is the essence of life.</p>
+        <p># Your blood saves more than one life when it is separated into its components (Red Blood Cells, Plasma etc.).</p>
+        <p># Blood is needed regularly for patients with diseases such as Thalassemia and Hemophilia, and also for treatment after accidents, major surgeries, anemia etc.</p>
+        <p># It improves your health.</p></div>
+
+        <div class="buttons">
+            <a href="#" class="btn">Donate Now</a>
+            <a href="pg6.html" class="btn">Register Now</a>
+        </div>
+    
+</section>
+
+<!-- BENEFITS -->
+<section class="section benefits">
+    <h2>Benefits Of Donating Blood</h2>
+
+    <div class="content-box">
+        <p><strong>Less Likely To Suffer Diseases</strong></p>
+        <p># People who donate blood are 88% less likely to suffer a heart attack and 33% less likely to acquire cardiovascular disease.</p>
+        <p># Donating blood removes 225 to 250 milligrams of iron from your body, reducing the risk of heart disease.</p>
+        <p># Blood centers perform numerous tests on donated blood, helping protect donors from serious diseases.</p>
+</div>
+        <div class="buttons">
+            <a href="#" class="btn">Donate Now</a>
+            <a href="pg6.html" class="btn">Register Now</a>
+        </div>
+    
+</section>
+
+<!-- BEFORE YOU DONATE -->
+<section class="section before-donate">
+    <h2>Before You Donate</h2>
+
+    <div class="content-box">
+        <p># Donating blood is a safe, simple and rewarding experience that usually takes 30 minutes.</p>
+        <p># To donate blood, find a blood bank near you using eRaktKosh or nearby blood bank search.</p>
+        <p># Requirement: Weight should be at least 45 kgs, age 18 years or above and be healthy.</p>
+        <p># Inform the blood bank if you have any particular health concerns.</p>
+    </div>
+        <div class="buttons">
+            <a href="#" class="btn">Donate Now</a>
+            <a href="pg6.html" class="btn">Register Now</a>
+        </div>
+    
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-container">
+
+        <div>
+            <h3>Quick Links</h3>
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Looking for Blood</a>
+            <a href="#">Blood Availability</a>
+            <a href="#">Blood Bank Directory</a>
+        </div>
+
+        <div>
+            <h3>Services</h3>
+            <a href="#">Want to Donate Blood</a>
+            <a href="#">Blood Donation Camps</a>
+            <a href="#">Donor Login</a>
+            <a href="#">About Blood Donation</a>
+            <a href="#">Register VBD Camp</a>
+        </div>
+
+        <div>
+            <h3>Other Links</h3>
+            <a href="#">Blood Bank Login</a>
+            <a href="#">Add Your Blood Bank</a>
+        </div>
+
+        <div>
+            <h3>Contact Info</h3>
+            <p>8-2-686/DR-9, Banjara Hills, Hyderabad</p>
+            <p>Telangana 500034</p>
+            <p>+91-869-011-0011</p>
+            <p>bookingorgans@gmail.com</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2008–2025 Organs Booking Service. All Rights Reserved
+    </div>
+</footer>
+
+</body>
+</html>

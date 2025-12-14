@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locations - Donation Service</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* General Reset and Base Styles */
+        :root {
+            --primary-red: #cc0000;
+            --dark-red: #a30000;
+            --light-gray: #f9f9f9;
+            --medium-gray: #eee;
+            --dark-text: #333;
+            --link-color: #007bff;
+            --border-color: #ddd;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: white;
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+
+       a {
+            text-decoration: none;
+            color: var(--white-text);
+        }
+
+        /* Header/Top Navigation Bar */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--red-main);
+            color: white;
+            padding: 10px 5%;
+            background-color: #cc0000;
+        }
+
+        .logo-text {
+            display: flex;
+            align-items: center;
+            font-size: 1.4em;
+            font-weight: bold;
+        }
+
+        .nav-links ul {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            padding: 0 15px;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-section input[type="search"] {
+            padding: 5px;
+            border: none;
+            border-radius: 3px;
+            margin-right: 10px;
+        }
+
+        .user-icon {
+            font-size: 1.5em; /* Using a simple icon representation */
+        }
+       
+        /* --- Main Content Layout --- */
+        .main-container {
+            padding: 20px 8%;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        
+        /* Search/Filter Bar */
+        .location-search-bar {
+            display: flex;
+            align-items: center;
+            background-color: var(--light-gray);
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        .location-search-bar input[type="text"] {
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-right: none;
+            width: 300px;
+            font-size: 15px;
+        }
+
+        .location-search-bar button {
+            padding: 10px 20px;
+            border: none;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .location-search-bar .icon-btn {
+            background-color: white;
+            border: 1px solid var(--border-color);
+            padding: 10px 15px;
+        }
+
+        .location-search-bar .find-btn {
+            background-color: var(--primary-red);
+            color: white;
+            border-radius: 0 4px 4px 0;
+            margin-right: 20px;
+        }
+
+        .filter-dropdown {
+            display: flex;
+            align-items: center;
+            background-color: white;
+            border: 1px solid var(--border-color);
+            /* padding: 10px 15px; */
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: auto; /* Pushes it to the left */
+        }
+
+        .view-toggle {
+            display: flex;
+            margin-left: 15px;
+        }
+
+        .view-toggle button {
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            background-color: white;
+            color: var(--dark-text);
+        }
+
+        .view-toggle button.active {
+            background-color: var(--primary-red);
+            color: white;
+            border-color: var(--primary-red);
+        }
+
+        .view-toggle button:first-child {
+            border-radius: 4px 0 0 4px;
+        }
+
+        .view-toggle button:last-child {
+            border-radius: 0 4px 4px 0;
+            margin-left: -1px; /* Overlap border */
+        }
+
+        /* --- Main Content Grid --- */
+        .content-grid {
+            display: flex;
+            gap: 20px;
+        }
+
+        .sidebar {
+            width: 300px;
+            flex-shrink: 0;
+        }
+
+        .results-area {
+            flex-grow: 1;
+        }
+
+        /* Sidebar - Summary/Appointment */
+        .summary-box {
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+            background-color: white;
+        }
+
+        .summary-header {
+            background-color: var(--light-gray);
+            padding: 15px;
+            font-weight: bold;
+            font-size: 18px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .appointment-section {
+            padding: 15px;
+        }
+
+        .appointment-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-left: 3px solid var(--primary-red);
+            margin-bottom: 5px;
+            padding-left: 15px;
+            position: relative;
+        }
+        
+        .appointment-item.disabled {
+            border-left-color: var(--medium-gray);
+            color: #888;
+        }
+
+        .appointment-item .icon {
+            font-size: 18px;
+            margin-right: 10px;
+            color: var(--primary-red);
+        }
+
+        .appointment-item.disabled .icon {
+            color: #888;
+        }
+
+        .appointment-item p {
+            font-size: 14px;
+        }
+
+        /* Results Area - Location Cards */
+        .results-header {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .location-card {
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            margin-bottom: 20px;
+            display: flex;
+            overflow: hidden;
+            min-height: 200px;
+        }
+
+        .map-section {
+            /* Simulating the map's visual space and look */
+            background-color: #a0cffc; /* Light blue map color */
+            background-image: linear-gradient(45deg, rgba(255,255,255,.2) 25%, transparent 25%, transparent 50%, rgba(255,255,255,.2) 50%, rgba(255,255,255,.2) 75%, transparent 75%, transparent);
+            background-size: 10px 10px;
+            width: 250px;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .map-section::after {
+            content: 'Map Placeholder';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #333;
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        .info-section {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-section h3 {
+            font-size: 18px;
+            color: var(--dark-text);
+            margin-bottom: 5px;
+        }
+
+        .info-section p {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .donation-buttons {
+            margin-bottom: 10px;
+        }
+
+        .donation-buttons button {
+            padding: 8px 15px;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+            border-radius: 4px;
+            margin-right: 5px;
+            color: white;
+        }
+
+        .donation-buttons .blood-btn {
+            background-color: var(--primary-red);
+        }
+
+        .donation-buttons .organ-btn {
+            background-color: var(--dark-red);
+        }
+
+        .login-row {
+            display: flex;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .login-row span {
+            font-size: 13px;
+            color: #888;
+            margin-right: 10px;
+        }
+
+        .login-row select {
+            padding: 7px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            margin-right: 10px;
+            font-size: 13px;
+        }
+
+        .login-row .login-btn {
+            background-color: var(--primary-red);
+            color: white;
+            padding: 7px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+
+        /* --- Contact Details Section --- */
+        .contact-details-section {
+            padding: 30px 8%;
+            background-color: var(--light-gray);
+            border-top: 1px solid var(--medium-gray);
+            margin-top: 40px;
+        }
+
+        .contact-details-section h2 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .contact-details-section p {
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        
+        /* --- Footer --- */
+        .footer {
+            background-color: var(--primary-red);
+            color: white;
+            padding: 40px 8% 20px;
+        }
+
+        .footer-links-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr) 1.5fr;
+            gap: 20px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            margin-bottom: 20px;
+        }
+
+        .footer-column h4 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .footer-column a, .footer-column p {
+            display: block;
+            color: white;
+            font-size: 13px;
+            margin-bottom: 8px;
+            opacity: 0.9;
+        }
+
+        .contact-info p {
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info .icon {
+            margin-right: 8px;
+            font-size: 16px;
+        }
+
+        .copyright-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 18px;
+            margin-left: 15px;
+        }
+        
+        /* Utility for Icon Placeholders - Replace with actual icon fonts (e.g., Font Awesome) for production */
+        .icon::before {
+            font-family: 'Arial'; /* Fallback */
+            display: inline-block;
+            margin-right: 5px;
+        }
+        .header-nav .logo-icon::before { content: '🏠'; }
+        .location-search-bar .icon-btn:first-child::before { content: '📍'; }
+        .location-search-bar .icon-btn:nth-child(2)::before { content: '👤'; }
+        .filter-dropdown::before { content: '⚙️'; margin-right: 5px;}
+        .view-toggle button:first-child::before { content: '🗒️'; }
+        .view-toggle button:last-child::before { content: '🗺️'; }
+        .appointment-item:first-child .icon::before { content: '📝'; }
+        .appointment-item:nth-child(2) .icon::before { content: '📍'; }
+        .appointment-item:nth-child(3) .icon::before { content: '📅'; }
+        .appointment-item:last-child .icon::before { content: '➡️'; }
+        .contact-info .icon.phone::before { content: '📞'; }
+        .contact-info .icon.mail::before { content: '📧'; }
+        .social-icons a:nth-child(1)::before { content: '📸'; } /* Instagram */
+        .social-icons a:nth-child(2)::before { content: '🐦'; } /* Twitter */
+        .social-icons a:nth-child(3)::before { content: '🌐'; } /* Globe (or generic) */
+        .social-icons a:nth-child(4)::before { content: '📘'; } /* Facebook */
+
+
+    </style>
+</head>
+<body>
+
+    <header class="top-nav">
+        <div class="logo-text">
+            <span>  <span><img src="blood .jpg" alt="Blood" height="100px" width="100px"></span></span>
+        </div>
+        <nav class="nav-links">
+            <ul>
+                 <li><a href="pg5.html">Home</a></li>
+                <li><a href="pg9.html">About Us</a></li>
+                <li><a href="pg2.html">Looking For Blood</a></li>
+                <li><a href="pg8.html">Organ Donation</a></li>
+                <li><a href="pg4.html">Contact Us</a></li>
+            
+               
+            </ul>
+        </nav>
+        <div class="user-section">
+            <input type="search" placeholder="Search">
+        <a href="pg3.html" class="user-icon">👤</a>
+        </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <h1>Locations</h1>
+
+        <div class="location-search-bar">
+            <input type="text" value="New Zealand, Wellington Region, 87">
+            <button class="icon-btn" title="Location"></button>
+            <button class="icon-btn" title="User"></button>
+            <button class="find-btn">Find</button>
+            
+            <div class="filter-dropdown">Show Filters <span>▼</span></div>
+             <div class="view-toggle">
+                <button>List</button>
+                <button class="active">Map</button>
+            </div>
+        </div>
+
+        <div class="content-grid">
+            
+            <aside class="sidebar">
+                <div class="summary-box">
+                    <div class="summary-header">Summary</div>
+                    <div class="appointment-section">
+                        <div class="appointment-item">
+                            <span class="icon"></span>
+                            <p>Appointment</p>
+                        </div>
+                        <div class="appointment-item">
+                            <span class="icon"></span>
+                            <p>Location</p>
+                        </div>
+                        <div class="appointment-item disabled">
+                            <span class="icon"></span>
+                            <p>Date & Time</p>
+                        </div>
+                        <div class="appointment-item disabled" style="border: none;">
+                            <span class="icon" style="color: #007bff;"></span>
+                            <p style="color: #007bff;">Review your booking</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="results-area">
+                <div class="results-header">
+                    <a href="#" style="color: #007bff;">Shortest Distance</a>
+                </div>
+
+                <div class="location-card">
+                    <div class="map-section"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31098.42134826038!2d79.68656115819539!3d13.016387791234024!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a52957febb9f025%3A0xd06b02a62f5dcc8a!2sThakkolam%2C%20Tamil%20Nadu%20631151!5e0!3m2!1sen!2sin!4v1765597623033!5m2!1sen!2sin" width="250" height="220" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+                    <div class="info-section">
+                        <h3>WEL Mobile - Chennai</h3>
+                        <p>Queen Street Chapel, 541 Queen Street, Levin, Chennai</p>
+                        <div class="donation-buttons">
+                            <button class="blood-btn">Blood</button>
+                            <button class="organ-btn">Organ</button>
+                        </div>
+                        <div class="login-row">
+                            <span>Next Available Dates</span>
+                            <select>
+                                <option>Wed, 25 May</option>
+                            </select>
+                            <a href="pg3.html"><button class="login-btn">Login</button></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="location-card">
+                    <div class="map-section"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d65259143.82183916!2d-3.5142556382543026!3d3.324959980297342!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x642390691ff5101%3A0x1288c504da18ffc9!2sWell-being%20and%20Wellness%20First!5e0!3m2!1sen!2sin!4v1765598337920!5m2!1sen!2sin" width="250" height="220" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+                    <div class="info-section">
+                        <h3>WEL Mobile - Delhi</h3>
+                        <p>Queen Street Chapel, 541 Queen Street, Levin, Delhi</p>
+                        <div class="donation-buttons">
+                            <button class="blood-btn">Blood</button>
+                            <button class="organ-btn">Organ</button>
+                        </div>
+                        <div class="login-row">
+                            <span>Next Available Dates</span>
+                            <select>
+                                <option>Sat, 229 May</option>
+                            </select>
+                             <a href="pg3.html"><button class="login-btn">Login</button></a>
+ 
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </div>
+
+    <section class="contact-details-section">
+        <h2>Contact Details</h2>
+        <p>Center For Development of Advanced Computing</p>
+        <p>C-56/1, Anusandhan Bhawan, Sector-62, Noida, Uttar Pardesh-201307</p>
+        <p style="color: var(--primary-red);">C00081832</p>
+        <p>prakttosjh[at]cdac[dot]in</p>
+        <br>
+        <p>For Administrative queries</p>
+        <p>Blood Cell, National Health Mission</p>
+        <p>Ministry of Health & Family Welfare, New Delhi-110011</p>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-links-grid">
+            
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <a href="#">Home</a>
+                <a href="#">About</a>
+                <a href="#">Looking for Blood</a>
+                <a href="#">Blood Availability</a>
+                <a href="#">Blood Bank Directory</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Services</h4>
+                <a href="#">Want to Donate Blood</a>
+                <a href="#">Blood Donation Camps</a>
+                <a href="#">Donor Login</a>
+                <a href="#">About Blood Donation</a>
+                <a href="#">Register VBD Camp</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Other Links</h4>
+                <a href="#">Blood Bank Login</a>
+                <a href="#">Add your Blood Bank</a>
+            </div>
+
+            <div class="footer-column contact-info">
+                <h4>Contact Info</h4>
+                <p><span class="icon">📍</span> 8-2-686/DR/9, Banjara Hills, Hyderabad, Telangana 500034</p>
+            </div>
+
+            <div class="footer-column contact-info">
+                <h4>&nbsp;</h4>
+                <p><span class="icon phone"></span> +91-869</p>
+                <p><span class="icon phone"></span> -011-0011</p>
+                <p><span class="icon mail"></span> bookingorgans@gmail.com</p>
+            </div>
+
+        </div>
+
+        <div class="copyright-bar">
+            <p>&copy; 2008-2025 Organs booking service. All Rights Reserved</p>
+            <div class="social-icons">
+                   <a href="#" aria-label="Instagram"></a>
+                <a href="#" class="fab fa-twitter"></a>
+                <a href="#" aria-label="Facebook"></a>
+              </div>
+        </div>
+    </footer>
+
+</body>
+</html>

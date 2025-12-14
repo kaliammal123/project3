@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Signup - Replicate</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Global Styles */
+        :root {
+            --red-main: #b80d0d;
+            --white-text: #ffffff;
+            --dark-text: #333;
+            --light-bg: #f5f5f5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+        
+
+        a {
+            text-decoration: none;
+            color: var(--white-text);
+        }
+
+        /* Header/Top Navigation Bar */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--red-main);
+            color: var(--white-text);
+            padding: 10px 5%;
+        }
+
+        .logo-text {
+            display: flex;
+            align-items: center;
+            font-size: 1.4em;
+            font-weight: bold;
+        }
+
+        .nav-links ul {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            padding: 0 15px;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-section input[type="search"] {
+            padding: 5px;
+            border: none;
+            border-radius: 3px;
+            margin-right: 10px;
+        }
+
+        .user-icon {
+            font-size: 1.5em; /* Using a simple icon representation */
+        }
+        
+        /* Main Content Container */
+        .main-container {
+            width: 90%;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: var(--white-text);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Donor Signup Header */
+        .donor-header {
+            background-color: var(--red-main);
+            color: var(--white-text);
+            text-align: center;
+            padding: 15px;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+        }
+
+        /* Form Layout */
+        .donor-form {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        .form-group {
+            width: 48%; /* Two columns */
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-size: 1em;
+        }
+
+        /* Captcha and Submit */
+        .captcha-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 10px;
+            margin-bottom: 30px;
+        }
+
+        .captcha-text {
+            font-size: 2em;
+            font-weight: bold;
+            color: var(--red-main);
+            margin-bottom: 10px;
+            user-select: none; /* Mimics a non-selectable image/text */
+            font-style: italic;
+            font-family: serif;
+        }
+
+        .captcha-container input[type="text"] {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            width: 250px;
+            text-align: center;
+        }
+
+        .captcha-container button {
+            background-color: var(--red-main);
+            color: var(--white-text);
+            padding: 10px 30px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 1.1em;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+
+        .captcha-container button:hover {
+            background-color: #920b0b;
+        }
+
+        /* Footer Section */
+        .footer-container {
+            background-color: var(--red-main);
+            color: var(--white-text);
+            padding: 30px 5%;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            padding-bottom: 20px;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 200px;
+            margin-right: 20px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 8px;
+            font-size: 0.9em;
+        }
+
+        .footer-col a:hover {
+            text-decoration: underline;
+        }
+
+        /* Contact Info */
+        .contact-info p {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .contact-icon {
+            margin-right: 10px;
+            font-size: 1.1em;
+        }
+
+        /* Copyright and Social Icons */
+        .copyright-bar {
+            text-align: center;
+            font-size: 0.8em;
+            padding-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+          .social-icons a { 
+            margin-left: 15px;
+            font-size: 1.2em;
+            padding: 10px;
+        } 
+
+        /* Media Queries for Responsiveness */
+        @media (max-width: 768px) {
+            .nav-links ul {
+                display: none; /* Hide main links on smaller screens */
+            }
+
+            .top-nav {
+                flex-wrap: wrap;
+            }
+
+            .user-section {
+                order: 3;
+                width: 100%;
+                margin-top: 10px;
+                justify-content: center;
+            }
+
+            .donor-form {
+                padding: 0 10px;
+            }
+
+            .form-group {
+                width: 100%; /* Single column layout for form */
+            }
+
+            .footer-links {
+                flex-direction: column;
+            }
+
+            .footer-col {
+                margin-bottom: 20px;
+            }
+
+            .copyright-bar {
+                flex-direction: column;
+            }
+
+            .social-icons {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-nav">
+        <div class="logo-text">
+            <span>  <span><img src="blood .jpg" alt="Blood" height="100px" width="100px"></span></span>
+        </div>
+        <nav class="nav-links">
+            <ul>
+                <li><a href="pg5.html">Home</a></li>
+                <li><a href="pg9.html">About Us</a></li>
+                <li><a href="pg2.html">Looking For Blood</a></li>
+                <li><a href="pg8.html">Organ Donation</a></li>
+                <li><a href="pg4.html">Contact Us</a></li>
+            </ul>
+        </nav>
+        <div class="user-section">
+            <input type="search" placeholder="Search">
+            <a href="pg3.html" class="user-icon">👤</a>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div class="donor-header">
+            Donor Signup
+        </div>
+        
+        <form class="donor-form" action="#" method="post">
+            
+            <div class="form-group">
+                <input type="text" id="name" name="name" placeholder="Name*" required>
+            </div>
+            <div class="form-group">
+                <input type="text" id="age" name="age" placeholder="Age*" required>
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="gender" name="gender" placeholder="Gender*" required>
+            </div>
+            <div class="form-group">
+                <input type="text" id="father-name" name="father-name" placeholder="Father Name*" required>
+            </div>
+
+            <div class="form-group">
+                <input type="tel" id="mobile" name="mobile" placeholder="Mobile*" required>
+            </div>
+            <div class="form-group">
+                <input type="email" id="email" name="email" placeholder="Email" required>
+            </div>
+            
+            <div class="form-group">
+                <input type="text" id="state" name="state" placeholder="State*" required>
+            </div>
+            <div class="form-group">
+                <input type="text" id="district" name="district" placeholder="District*" required>
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="address" name="address" placeholder="Address*" required>
+            </div>
+            <div class="form-group">
+                <input type="text" id="pin-code" name="pin-code" placeholder="Pin-Code*" required>
+            </div>
+
+            <div class="captcha-container">
+                <div class="captcha-text">AsWQrbg</div>
+                <input type="text" id="captcha" name="captcha" placeholder="captcha" required>
+                <button type="submit">Sign Up</button>
+            </div>
+
+        </form>
+    </div>
+
+    <footer class="footer-container">
+        <div class="footer-links">
+            
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Looking for Blood</a></li>
+                    <li><a href="#">Blood Availability</a></li>
+                    <li><a href="#">Blood Bank Directory</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="#">Want to Donate Blood</a></li>
+                    <li><a href="#">Blood Donation Camps</a></li>
+                    <li><a href="#">Donor Login</a></li>
+                    <li><a href="#">About Blood Donation</a></li>
+                    <li><a href="#">Register VBD Camp</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Other Links</h3>
+                <ul>
+                    <li><a href="#">Blood Bank Login</a></li>
+                    <li><a href="#">Add your Blood Bank</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col contact-info">
+                <h3>Contact Info</h3>
+                <p><span class="contact-icon">📍</span> 8-2-686/DR/9, Banjara Hills, Hyderabad, Telangana 500034</p>
+                <p><span class="contact-icon">📞</span> +91-869 -011-0011</p>
+                <p><span class="contact-icon">📧</span> bookingorgans@gmail.com</p>
+            </div>
+
+        </div>
+
+        <div class="copyright-bar">
+            <p>© 2008-2025 Organs booking service. All Rights Reserved</p>
+                 <div class="social-icons">
+                <a href="" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            </div>
+            
+        </div>
+    </footer>
+
+</body>
+</html>

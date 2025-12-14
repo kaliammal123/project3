@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organ Donation Website Redesign</title>
+    <style>
+        /* General Reset and Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #fff;
+        }
+
+        .container {
+            width: 80%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+          a {
+            text-decoration: none;
+            color: var(--white-text);
+        }
+
+        /* Header/Top Navigation Bar */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #a00;
+            color: white;
+            padding: 10px 5%;
+        }
+
+        .logo-text {
+            display: flex;
+            align-items: center;
+            font-size: 1.4em;
+            font-weight: bold;
+        }
+
+        .nav-links ul {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            padding: 0 15px;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-section input[type="search"] {
+            padding: 5px;
+            border: none;
+            border-radius: 3px;
+            margin-right: 10px;
+        }
+
+        .user-icon {
+            font-size: 1.5em; /* Using a simple icon representation */
+        }
+      
+
+        /* --- Header Section (Top Bar) --- */
+        /* --- Main Content Styling --- */
+        h2 {
+            font-size: 24px;
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .section-description {
+            text-align: center;
+            font-size: 15px;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .section-padding {
+            padding: 50px 0;
+
+        }
+
+        /* --- Register Section --- */
+        .register-section {
+            background-color: #f7f7f7; /* Lighter gray background for top section */
+        }
+
+        .register-content {
+            display: flex;
+            justify-content: space-around;
+            padding: 40px 0;
+        }
+
+        .register-block, .hip-bone-block {
+            width: 45%;
+            padding: 20px;
+        }
+
+        .register-block h3, .hip-bone-block h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            text-align: left;
+            font-weight: normal;
+        }
+
+        .hip-bone-block ul {
+            list-style: disc;
+            margin-left: 20px;
+            color: #666;
+            font-size: 15px;
+        }
+
+        .hip-bone-block ul li {
+            margin-bottom: 10px;
+        }
+
+        .hip-bone-block p {
+            font-size: 14px;
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+
+        /* --- How Do I Donate Section --- */
+        .how-donate-section {
+            padding: 50px 0;
+            background-color: #f9e9e9; 
+        }
+
+        .how-donate-section h2 {
+            font-size: 28px;
+        }
+
+        .how-donate-text {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 15px;
+            color: #333;
+        }
+
+        .how-donate-text p {
+            margin-bottom: 15px;
+        }
+
+        .how-donate-text a {
+            color: #d9534f;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+
+        /* --- Become an Organ Donor Section --- */
+        .become-donor-section {
+            padding: 50px 0;
+        }
+
+        .become-donor-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: left;
+            color: #333;
+            font-size: 15px;
+        }
+
+        .become-donor-content h2 {
+            text-align: left;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .become-donor-content p {
+            margin-bottom: 15px;
+        }
+
+        .bold-text {
+            font-weight: bold;
+        }
+
+        .link-style {
+            color: #d9534f;
+            text-decoration: none;
+        }
+
+
+        /* --- Frequently Asked Questions Section --- */
+        .faq-section {
+            background-color: #f9e9e9; /* Light red/pink background */
+            padding: 50px 0;
+        }
+
+        .faq-section h2 {
+            margin-bottom: 40px;
+        }
+
+        .faq-item {
+            max-width: 800px;
+            margin: 0 auto 20px auto;
+            padding: 15px;
+            border-left: 3px solid #d9534f;
+            background-color: #fff;
+        }
+
+        .faq-item h3 {
+            font-size: 16px;
+            color: #d9534f;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .faq-item p {
+            font-size: 14px;
+            color: #666;
+        }
+
+
+        /* --- Book Now Section --- */
+        .book-now-section {
+            padding: 50px 0;
+        }
+
+        .book-now-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            text-align: center;
+        }
+
+        .book-now-col {
+            width: 30%;
+        }
+
+        .book-now-col h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .book-now-col p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .search-box input[type="text"] {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 60%;
+        }
+
+        .search-box button {
+            background-color: #d9534f;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-left: 5px;
+        }
+
+        .small-link {
+            font-size: 12px;
+            color: #d9534f;
+            text-decoration: none;
+            display: block;
+            margin-top: 5px;
+        }
+
+        /* --- Footer Section --- */
+        .footer {
+            background-color: #a00;
+            color: white;
+            padding: 40px 0 20px 0;
+            font-size: 14px;
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #555;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .footer-col {
+            width: 23%;
+        }
+
+        .footer-col h4 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #f7f7f7;
+            font-weight: bold;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .contact-info p, .contact-info a {
+            color: #ccc;
+            margin-bottom: 5px;
+            text-decoration: none;
+        }
+
+        .contact-info a {
+            display: block;
+        }
+
+        .copyright {
+            text-align: center;
+            font-size: 12px;
+            color: #ccc;
+        }
+    </style>
+</head>
+<body>
+
+  
+    <header class="top-nav">
+        <div class="logo-text">
+            <span>  <span><img src="blood .jpg" alt="Blood" height="100px" width="100px"></span></span>
+        </div>
+        <nav class="nav-links">
+            <ul>
+                 <li><a href="pg5.html">Home</a></li>
+                <li><a href="pg9.html">About Us</a></li>
+                <li><a href="pg2.html">Looking For Blood</a></li>
+                <li><a href="pg8.html">Organ Donation</a></li>
+                <li><a href="pg4.html">Contact Us</a></li>
+            </ul>
+        </nav>
+        <div class="user-section">
+            <input type="search" placeholder="Search">
+            <a href="pg3.html" class="user-icon">👤</a>
+        </div>
+        </div>
+    </header>
+
+    <section class="section-padding">
+        <div class="container">
+            <h2>Ways To Donate Tissues And Organs</h2>
+            <p class="section-description">
+                Organ Transplants Can Be Life-Saving And Can Dramatically Improve The Quality Of Life For People Who Receive Them.
+            </p></div>
+
+            <div class="register-content">
+                <div class="register-block">
+                    </div>
+
+                <div class="hip-bone-block">
+                    <h3>Register To Become A Hip Bone Donor</h3>
+                    <p>To Become A Hip Bone Donor, You Must:</p>
+                    <ul>
+                        <li>Be Over <span class="bold-text">18 Years Old</span></li>
+                        <li>Be <span class="bold-text">Free Of Cancer</span> For The Last Five Years</li>
+                        <li>Have Any Underlying Chronic Presented In Your Health Assessment With One Of Our Friendly Team.</li>
+                    </ul>
+                </div>
+            
+        </div>
+    </section>
+
+    <section class="how-donate-section">
+        <div class="container">
+            <h2>How Do I Donate?</h2>
+            <div class="how-donate-text">
+                <p>
+                    Bone Donor Health Assessment Hours Are Monday To Friday 10:00am To 5:30pm. Please Allow Up To 30 Minutes To Complete The Health Assessment Over The Phone. If Successful, You Will Be Invited To Speak To Our Surgeon A Letter To Confirm This.
+                </p>
+                <p>
+                    To Have The Questions That Will Be Asked - <a href="#" class="link-style">CLICK HERE</a>
+                </p>
+                <p>
+                    Appointments Can Be Booked Up To <span class="bold-text">Three Weeks In Advance.</span>
+                </p>
+                <p>
+                    Contact Us On <span class="bold-text">0800 2DONATE (0800 236 6283)</span> Or Email Us On <a href="#" class="link-style">Bonedonors@hbblood.Co.Nz.</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="become-donor-section register-section">
+        <div class="container">
+            <div class="become-donor-content">
+                <h2>Become An Organ Donor</h2>
+                <p>
+                    Organ Transplants Can Be Life-Saving And Can Dramatically Improve The Quality Of Life For People Who Receive Them. In New Zealand It Is Possible To Donate Your Heart, Lungs, Liver, Kidneys, Pancreas Following Your Death To Help Someone Who Is Very Ill Or Dying.
+                </p>
+                <p>
+                    Organ Donation Is Only Possible When A Person Is On A Ventilator (Breathing Machine) In An Intensive Care Unit With a Family With Severe Brain Damage. Less Than 1% Of All Deaths Happen This Way.
+                </p>
+                <p>
+                    <span class="bold-text">If You Want To Be An Organ Or Tissue Donor In The Event Of Your Death, Have A Conversation With Your Family, Whānau Or Those People Closest To You And Let Them Know.</span>
+                </p>
+                <p>
+                    For More Information About Organ Donation Visit <a href="#" class="link-style">Www.Donor.Co.Nz</a> Or Phone <span class="bold-text">0800 4 DONOR.</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <div class="container">
+            <h2>Frequently Asked Questions About Organ Donation</h2>
+
+            <div class="faq-item">
+                <h3>Can I register to become an organ donor?</h3>
+                <p>When applying for or renewing your driver's license it's possible to tick a box and have 'DONOR' printed on your licence. However, this is only an indication of your interest in being an organ or tissue donor, it is not an official organ donation register.</p>
+                <p>The most important thing you can do to inform others of your wishes is talk with your family, whānau or those people closest to you and let them know your wishes. If you are ever in a situation where donation is possible, doctors will discuss donation with your family and ask your family about your wishes.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>If I am an organ donor, will I have to donate everything?</h3>
+                <p>Am I free to be an organ donor?</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="book-now-section">
+        <div class="container">
+            <div class="book-now-grid">
+                <div class="book-now-col">
+                    <h3>Book now to donate</h3>
+                    <p>or contact us online or call us on <span class="bold-text">0800 448 325</span></p>
+                    <div class="search-box">
+                        <input type="text" placeholder="Search address or unicode"/>
+                        <button>Start Booking</button>
+                    </div>
+                </div>
+                <div class="book-now-col">
+                    <h3>Are you eligible?</h3>
+                    <p>Before you book an appointment, you'll need to check if you're eligible and we do this by taking the basic eligibility quiz. It's a few quick questions based on the person on the day of your donation.</p>
+                    <a href="#" class="small-link">Take the eligibility quiz</a>
+                </div>
+                <div class="book-now-col">
+                    <h3>My Donor Portal</h3>
+                    <p>Have you already created a donor account? You can now use our NEW app? Log in here to manage your donations.</p>
+                    <a href="#" class="small-link">Log In now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Looking for Blood</a></li>
+                        <li><a href="#">Blood Eligibility</a></li>
+                        <li><a href="#">Blood Bank Directory</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Want to Donate Blood</a></li>
+                        <li><a href="#">Bone Donor Bookings</a></li>
+                        <li><a href="#">Donor Login</a></li>
+                        <li><a href="#">Find a Blood Donation</a></li>
+                        <li><a href="#">Register VBD Camp</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Other Links</h4>
+                    <ul>
+                        <li><a href="#">Blood Bank Login</a></li>
+                        <li><a href="#">Add your Blood Bank</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col contact-info">
+                    <h4>Contact Info</h4>
+                    <p>3-1-585/D/R/S, Banjara Hills, Hyderabad, Telangana 500033</p>
+                    <p>+91-861</p>
+                    <p>+91-6611</p>
+                    <a href="mailto:bookingorgans@gmail.com">bookingorgans@gmail.com</a>
+                </div>
+            </div>
+            <p class="copyright">
+                &copy; 2006-2025 Organs booking service. All Rights Reserved
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
